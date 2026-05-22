@@ -156,12 +156,14 @@ function App() {
 
   return (
     <div className={`app-container ${isSplashActive ? 'splash-active' : ''}`}>
-      {isSplashActive && (
+      {showWelcome ? (
         <WelcomeScreen onFinished={handleWelcomeFinished} />
-      )}
-      
-      {!loading && (
-        isMobile ? <MobileApp /> : <DesktopApp />
+      ) : loading ? (
+        <PageLoader title="Authenticating" message="Securely signing you in." />
+      ) : isMobile ? (
+        <MobileApp />
+      ) : (
+        <DesktopApp />
       )}
     </div>
   );

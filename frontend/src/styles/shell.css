@@ -12,7 +12,26 @@
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 0 0 5rem;
+  padding: 0 0 10rem;
+}
+
+.home-sections-overlap {
+  position: relative;
+  z-index: 10;
+  background: #050505;
+  margin-top: -120vh; /* Overlap the final scrollytelling phase */
+  padding-top: 10vh;
+}
+
+.home-sections-overlap::before {
+  content: '';
+  position: absolute;
+  top: -30vh;
+  left: 0;
+  width: 100%;
+  height: 30vh;
+  background: linear-gradient(to bottom, transparent, #050505);
+  pointer-events: none;
 }
 
 .page-state,
@@ -229,6 +248,31 @@
   font-size: 1.8rem;
   font-weight: 800;
   letter-spacing: -0.02em;
+}
+
+.nav-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+.nav-back-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateX(-4px);
+}
+
+.nav-back-btn svg {
+  font-size: 1.1rem;
 }
 
 .brand-word {
@@ -454,7 +498,7 @@
 
 @media (max-width: 960px) {
   .nav-container {
-    grid-template-columns: auto auto;
+    grid-template-columns: auto 1fr;
   }
 
   .mobile-menu-btn {

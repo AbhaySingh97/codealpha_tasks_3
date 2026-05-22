@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { FiArrowRight, FiMail } from 'react-icons/fi';
@@ -10,7 +11,8 @@ import { categories as fallbackCategories, getFeaturedProducts, getNewArrivals }
 import BrandMarquee from './marketing/BrandMarquee';
 import CampaignBand from './marketing/CampaignBand';
 import CategorySpotlight from './marketing/CategorySpotlight';
-import EnterpriseHero from './marketing/EnterpriseHero';
+import ScrollytellingHero from './marketing/ScrollytellingHero';
+
 import SocialProof from './marketing/SocialProof';
 import TrustExperience from './marketing/TrustExperience';
 import ProductShowcaseCard from './product/ProductShowcaseCard';
@@ -90,134 +92,171 @@ const HomePage = () => {
 
   return (
     <div className="page home enterprise-home">
-      <EnterpriseHero featuredProduct={heroProduct} />
-      <BrandMarquee />
+      <ScrollytellingHero />
+      
+      <div className="home-sections-overlap">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: false, amount: 0.05 }}
+          transition={{ duration: 1.2 }}
+        >
+          <CategorySpotlight categories={categories} />
+        </motion.div>
 
-      <CategorySpotlight categories={categories} />
-
-      <section id="edge" className="home-section bento-features-section">
-        <SectionHeader
-          eyebrow="The Caryqel Edge"
-          title="Designed for high-intent, premium shopping"
-          description="Explore the features that set Caryqel apart. From priority dispatch to global curation, every detail is engineered for excellence."
-        />
-        <MagicBento 
-          textAutoHide={false}
-          enableStars={true}
-          enableSpotlight={true}
-          enableBorderGlow={true}
-          enableTilt={true}
-          enableMagnetism={true}
-          clickEffect={true}
-          spotlightRadius={350}
-          particleCount={15}
-          glowColor="99, 102, 241"
-        />
-      </section>
-
-      {galleryItems.length > 0 && (
-        <section className="home-section gallery-section" style={{ height: '750px', width: '100%', position: 'relative', overflow: 'hidden', background: '#0a0a0a', padding: '0' }}>
-          <div style={{ position: 'absolute', top: '60px', left: '0', width: '100%', textAlign: 'center', zIndex: 10 }}>
-            <h2 style={{ color: '#fff', fontSize: '3rem', fontWeight: '300', letterSpacing: '0.05em', margin: 0, fontFamily: 'Outfit, sans-serif' }}>Curated Selections</h2>
-            <p style={{ color: 'rgba(255,255,255,0.6)', marginTop: '12px', fontSize: '1.1rem', fontWeight: '300' }}>Swipe to explore our featured collections</p>
-          </div>
-          <div style={{ position: 'absolute', inset: 0, paddingTop: '100px' }}>
-            <CircularGallery
-              items={galleryItems}
-              bend={3}
-              textColor="#ffffff"
-              borderRadius={0.05}
-              scrollEase={0.05}
-              scrollSpeed={1.5}
-              font="bold 24px Outfit, sans-serif"
-            />
-          </div>
-        </section>
-      )}
-
-      <section className="home-section product-showcase-section">
-        <SectionHeader
-          eyebrow="Fresh arrivals"
-          title="New products with campaign-ready presentation"
-          description="A sharper product grid that keeps imagery, pricing, wishlist intent, and add-to-cart actions visible without breaking the dark premium theme."
-          action={<Link to="/products" className="section-link">View all <FiArrowRight /></Link>}
-        />
-        <div className="showcase-product-grid">
-          {newArrivals.slice(0, 8).map((product, index) => (
-            <ProductShowcaseCard
-              key={product._id}
-              product={product}
-              index={index}
-              onAddToCart={handleAddToCart}
-            />
-          ))}
-        </div>
-      </section>
-
-      <CampaignBand />
-
-      {bestSellers.length > 0 && (
-        <section className="home-section best-seller-section">
+        <motion.section 
+          id="edge" 
+          className="home-section bento-features-section"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
           <SectionHeader
-            eyebrow="Conversion shelf"
-            title="Best sellers customers trust first"
-            description="Use rating and demand signals to create a high-confidence product shelf above deeper browsing."
-            action={<Link to="/products?sort=-rating" className="section-link">Shop best sellers <FiArrowRight /></Link>}
+            eyebrow="The Caryqel Edge"
+            title="Designed for high-intent, premium shopping"
+            description="Explore the features that set Caryqel apart. From priority dispatch to global curation, every detail is engineered for excellence."
           />
-          <div className="best-seller-layout">
-            <div className="best-seller-feature">
-              <img src={bestSellers[0].images?.[0]} alt={bestSellers[0].name} />
-              <div>
-                <span>Top pick</span>
-                <h3>{bestSellers[0].name}</h3>
-                <p>{bestSellers[0].description}</p>
-                <strong>{formatCurrency(bestSellers[0].price)}</strong>
-                <button type="button" onClick={() => handleAddToCart(bestSellers[0])}>Add to cart</button>
+          <MagicBento 
+            textAutoHide={false}
+            enableStars={true}
+            enableSpotlight={true}
+            enableBorderGlow={true}
+            enableTilt={true}
+            enableMagnetism={true}
+            clickEffect={true}
+            spotlightRadius={350}
+            particleCount={15}
+            glowColor="99, 102, 241"
+          />
+        </motion.section>
+
+        {galleryItems.length > 0 && (
+          <section className="home-section gallery-section" style={{ height: '750px', width: '100%', position: 'relative', overflow: 'hidden', background: '#0a0a0a', padding: '0' }}>
+            <div style={{ position: 'absolute', top: '60px', left: '0', width: '100%', textAlign: 'center', zIndex: 10 }}>
+              <h2 style={{ color: '#fff', fontSize: '3rem', fontWeight: '300', letterSpacing: '0.05em', margin: 0, fontFamily: 'Outfit, sans-serif' }}>Curated Selections</h2>
+              <p style={{ color: 'rgba(255,255,255,0.6)', marginTop: '12px', fontSize: '1.1rem', fontWeight: '300' }}>Swipe to explore our featured collections</p>
+            </div>
+            <div style={{ position: 'absolute', inset: 0, paddingTop: '100px' }}>
+              <CircularGallery
+                items={galleryItems}
+                bend={3}
+                textColor="#ffffff"
+                borderRadius={0.05}
+                scrollEase={0.05}
+                scrollSpeed={1.5}
+                font="bold 24px Outfit, sans-serif"
+              />
+            </div>
+          </section>
+        )}
+
+        <motion.section 
+          className="home-section product-showcase-section"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <SectionHeader
+            eyebrow="Fresh arrivals"
+            title="New products with campaign-ready presentation"
+            description="A sharper product grid that keeps imagery, pricing, wishlist intent, and add-to-cart actions visible without breaking the dark premium theme."
+            action={<Link to="/products" className="section-link">View all <FiArrowRight /></Link>}
+          />
+          <div className="showcase-product-grid">
+            {newArrivals.slice(0, 8).map((product, index) => (
+              <ProductShowcaseCard
+                key={product._id}
+                product={product}
+                index={index}
+                onAddToCart={handleAddToCart}
+              />
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <CampaignBand />
+        </motion.div>
+
+        {bestSellers.length > 0 && (
+          <section className="home-section best-seller-section">
+            <SectionHeader
+              eyebrow="Conversion shelf"
+              title="Best sellers customers trust first"
+              description="Use rating and demand signals to create a high-confidence product shelf above deeper browsing."
+              action={<Link to="/products?sort=-rating" className="section-link">Shop best sellers <FiArrowRight /></Link>}
+            />
+            <div className="best-seller-layout">
+              <div className="best-seller-feature">
+                <img src={bestSellers[0].images?.[0]} alt={bestSellers[0].name} />
+                <div>
+                  <span>Top pick</span>
+                  <h3>{bestSellers[0].name}</h3>
+                  <p>{bestSellers[0].description}</p>
+                  <strong>{formatCurrency(bestSellers[0].price)}</strong>
+                  <button type="button" onClick={() => handleAddToCart(bestSellers[0])}>Add to cart</button>
+                </div>
+              </div>
+              <div className="best-seller-list">
+                {bestSellers.slice(1, 4).map((product) => (
+                  <article key={product._id} className="best-seller-row">
+                    <img src={product.images?.[0]} alt={product.name} />
+                    <div>
+                      <span>{product.brand}</span>
+                      <h4>{product.name}</h4>
+                      <p>{formatCurrency(product.price)}</p>
+                    </div>
+                    <button type="button" onClick={() => handleAddToCart(product)}>Add</button>
+                  </article>
+                ))}
               </div>
             </div>
-            <div className="best-seller-list">
-              {bestSellers.slice(1, 4).map((product) => (
-                <article key={product._id} className="best-seller-row">
-                  <img src={product.images?.[0]} alt={product.name} />
-                  <div>
-                    <span>{product.brand}</span>
-                    <h4>{product.name}</h4>
-                    <p>{formatCurrency(product.price)}</p>
-                  </div>
-                  <button type="button" onClick={() => handleAddToCart(product)}>Add</button>
-                </article>
-              ))}
-            </div>
+          </section>
+        )}
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <TrustExperience />
+          <SocialProof />
+        </motion.div>
+
+        <motion.section 
+          className="home-section newsletter-section enterprise-newsletter"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <div className="newsletter-content">
+            <div className="newsletter-icon"><FiMail /></div>
+            <p className="section-eyebrow">Private access</p>
+            <h2>Get early campaign access and member-only offers</h2>
+            <p>
+              Join the premium list for launch drops, loyalty updates, personalized product edits, and limited-time offers.
+            </p>
+            <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
+              <div className="input-wrapper">
+                <input
+                  type="email"
+                  placeholder="Enter your email address"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  required
+                />
+                <button type="submit">Subscribe</button>
+              </div>
+            </form>
+            <span className="newsletter-note">No spam. Premium drops, offers, and account-ready announcements only.</span>
           </div>
-        </section>
-      )}
-
-      <TrustExperience />
-      <SocialProof />
-
-      <section className="home-section newsletter-section enterprise-newsletter">
-        <div className="newsletter-content">
-          <div className="newsletter-icon"><FiMail /></div>
-          <p className="section-eyebrow">Private access</p>
-          <h2>Get early campaign access and member-only offers</h2>
-          <p>
-            Join the premium list for launch drops, loyalty updates, personalized product edits, and limited-time offers.
-          </p>
-          <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
-            <div className="input-wrapper">
-              <input
-                type="email"
-                placeholder="Enter your email address"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                required
-              />
-              <button type="submit">Subscribe</button>
-            </div>
-          </form>
-          <span className="newsletter-note">No spam. Premium drops, offers, and account-ready announcements only.</span>
-        </div>
-      </section>
+        </motion.section>
+      </div>
     </div>
   );
 };

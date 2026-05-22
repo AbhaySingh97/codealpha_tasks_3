@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { FiHeart, FiMenu, FiSearch, FiX } from 'react-icons/fi';
+import { FiArrowLeft, FiHeart, FiMenu, FiSearch, FiX } from 'react-icons/fi';
+
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { searchAPI } from '../services/api';
@@ -73,13 +74,14 @@ const Navbar = () => {
 
   const cartItemCount = cart?.items?.reduce((total, item) => total + item.quantity, 0) || 0;
 
+  if (location.pathname === '/') return null;
+
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="nav-container">
-        <Link to="/" className="nav-brand" aria-label="Caryqel Home">
-          <span className="brand-word">
-            <span className="brand-primary">cary</span><span className="brand-accent">qel</span>
-          </span>
+        <Link to="/" className="nav-back-btn" aria-label="Go to home">
+          <FiArrowLeft />
+          <span>Home</span>
         </Link>
 
         <div className={`nav-panel ${mobileOpen ? 'open' : ''}`}>
